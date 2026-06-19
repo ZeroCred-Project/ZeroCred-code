@@ -14,8 +14,8 @@ import (
 
 // UpdateCircuit is R_Update.
 //
-// Public:  nym_u鈥? cm_s鈥? sn鈥? hd鈥? cm鈥? rt_CDL, rt_ADL, vpk, nym_v'.
-// Witness: usk, upk, a_s', k', a_p', r', s_u', s_v', k鈥? s_u鈥? r鈥? R_a, z_a,
+// Public:  nym_u鈥? cm_s鈥? sn鈥? hd鈥? cm鈥? rt_CDL, rt_ADL.
+// Witness: usk, upk, vpk, nym_v', a_s', k', a_p', r', s_u', s_v', k鈥? s_u鈥? r鈥? R_a, z_a,
 //
 //	path_cm', path_未', aux_a, 胃_a.
 //
@@ -34,14 +34,6 @@ type UpdateCircuit struct {
 	CMpp     frontend.Variable   `gnark:",public"`
 	RtCDL    frontend.Variable   `gnark:",public"`
 	RtADL    frontend.Variable   `gnark:",public"`
-	VPK1X    frontend.Variable   `gnark:",public"`
-	VPK1Y    frontend.Variable   `gnark:",public"`
-	VPK2X    frontend.Variable   `gnark:",public"`
-	VPK2Y    frontend.Variable   `gnark:",public"`
-	NymV1Xp  frontend.Variable   `gnark:",public"`
-	NymV1Yp  frontend.Variable   `gnark:",public"`
-	NymV2Xp  frontend.Variable   `gnark:",public"`
-	NymV2Yp  frontend.Variable   `gnark:",public"`
 	// \theta_a is part of the witness, not public
 	Theta []frontend.Variable
 
@@ -51,6 +43,14 @@ type UpdateCircuit struct {
 	UPK1Y        frontend.Variable
 	UPK2X        frontend.Variable
 	UPK2Y        frontend.Variable
+	VPK1X        frontend.Variable
+	VPK1Y        frontend.Variable
+	VPK2X        frontend.Variable
+	VPK2Y        frontend.Variable
+	NymV1Xp      frontend.Variable
+	NymV1Yp      frontend.Variable
+	NymV2Xp      frontend.Variable
+	NymV2Yp      frontend.Variable
 	ASp          []frontend.Variable // a_s'
 	Kp           frontend.Variable   // k'
 	APp          []frontend.Variable // a_p'
